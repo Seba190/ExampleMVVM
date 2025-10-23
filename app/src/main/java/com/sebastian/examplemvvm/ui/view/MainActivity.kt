@@ -31,7 +31,9 @@ import androidx.compose.ui.unit.sp
 import com.sebastian.examplemvvm.data.model.QuoteModel
 import com.sebastian.examplemvvm.ui.theme.ExampleMVVMTheme
 import com.sebastian.examplemvvm.ui.viewmodel.QuoteViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
     private val quoteViewModel : QuoteViewModel by viewModels()
@@ -47,6 +49,8 @@ class MainActivity : ComponentActivity() {
                 ){ innerPadding ->
                     val quoteState by quoteViewModel.quoteModel.observeAsState()
                     val isLoading by quoteViewModel.isLoading.observeAsState(false)
+
+
                         Content(innerPadding, quoteState,isLoading)
 
                     // ProgressBar superpuesta
