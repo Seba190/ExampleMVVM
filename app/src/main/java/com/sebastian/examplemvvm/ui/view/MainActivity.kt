@@ -29,6 +29,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sebastian.examplemvvm.data.model.QuoteModel
+import com.sebastian.examplemvvm.domain.model.Quote
 import com.sebastian.examplemvvm.ui.theme.ExampleMVVMTheme
 import com.sebastian.examplemvvm.ui.viewmodel.QuoteViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -49,7 +50,6 @@ class MainActivity : ComponentActivity() {
                 ){ innerPadding ->
                     val quoteState by quoteViewModel.quoteModel.observeAsState()
                     val isLoading by quoteViewModel.isLoading.observeAsState(false)
-
 
                         Content(innerPadding, quoteState,isLoading)
 
@@ -76,7 +76,7 @@ class MainActivity : ComponentActivity() {
 
 
 @Composable
-private fun Content(innerPadding: PaddingValues, quoteState: QuoteModel?, isLoading: Boolean) {
+private fun Content(innerPadding: PaddingValues, quoteState: Quote?, isLoading: Boolean) {
     Column(
         modifier = Modifier
             .fillMaxSize()
